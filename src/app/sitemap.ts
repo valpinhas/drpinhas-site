@@ -1,8 +1,9 @@
 import type { MetadataRoute } from 'next'
 import { sanityFetch } from '@/lib/sanity'
+import { SITE_URL } from '@/lib/site'
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'
+  const siteUrl = SITE_URL
 
   // Only include pages that are NOT CMS-managed (those come from the pages query below)
   const staticPages: MetadataRoute.Sitemap = [

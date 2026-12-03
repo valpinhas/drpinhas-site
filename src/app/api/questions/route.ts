@@ -8,6 +8,9 @@ import { createClient } from '@sanity/client'
 // Lazy client: the Sanity project may not exist yet during first builds.
 let sanity: ReturnType<typeof createClient> | null = null
 function getSanity() {
+  if (!process.env.NEXT_PUBLIC_SANITY_PROJECT_ID || !process.env.SANITY_API_WRITE_TOKEN) {
+    throw new Error('Sanity env vars missing')
+  }
   if (!sanity) {
     sanity = createClient({
       projectId: process.env.NEXT_PUBLIC_SANITY_PROJECT_ID || 'placeholder',
@@ -50,6 +53,13 @@ export async function POST(req: Request) {
 
     return NextResponse.json({ id: created._id }, { status: 201 })
   } catch (err: any) {
+    if (err?.message === 'Sanity env vars missing') {
+      console.error('[api/questions] SANITY_API_WRITE_TOKEN or NEXT_PUBLIC_SANITY_PROJECT_ID not configured')
+      return NextResponse.json(
+        { message: 'The question form is not configured yet. Please contact the office directly.' },
+        { status: 503 },
+      )
+    }
     console.error('Question submission failed:', err.message)
     return NextResponse.json(
       { message: 'Something went wrong. Please try again.' },
