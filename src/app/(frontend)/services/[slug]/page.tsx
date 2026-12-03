@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { SITE_URL } from '@/lib/site'
 import { notFound } from 'next/navigation'
 import { getServiceBySlug, getPublishedServices } from '@/lib/data'
 import { RichText } from '@/components/RichText'
@@ -26,7 +27,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     openGraph: {
       title: `${service.title} | Dr. Valerie Pinhas`,
       description: service.shortDescription || '',
-      url: `${process.env.NEXT_PUBLIC_SITE_URL}/services/${slug}`,
+      url: `${SITE_URL}/services/${slug}`,
     },
   }
 }

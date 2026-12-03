@@ -1,8 +1,9 @@
 import { getSiteSettings } from '@/lib/data'
+import { SITE_URL } from '@/lib/site'
 
 export async function JsonLd() {
   const settings = await getSiteSettings() as any
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://longislandsextherapy.com'
+  const siteUrl = SITE_URL
 
   const structuredData = {
     '@context': 'https://schema.org',

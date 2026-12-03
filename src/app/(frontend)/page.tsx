@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { SITE_URL } from '@/lib/site'
 import type { Metadata } from 'next'
 import { Heart, Users, Brain, Shield, BookOpen, MessageCircle } from 'lucide-react'
 import { getPublishedServices, getPublishedPosts, getSiteSettings, getHomepage } from '@/lib/data'
@@ -33,7 +34,7 @@ export async function generateMetadata(): Promise<Metadata> {
     openGraph: {
       title,
       description: homepage.heroDescription || settings.description || '',
-      url: process.env.NEXT_PUBLIC_SITE_URL,
+      url: SITE_URL,
     },
   }
 }

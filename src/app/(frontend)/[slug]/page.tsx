@@ -1,4 +1,5 @@
 import { notFound } from 'next/navigation'
+import { SITE_URL } from '@/lib/site'
 import { getPublishedPages, getAllPageSlugs } from '@/lib/data'
 import { RichText } from '@/components/RichText'
 import { ProfileSidebar } from '@/components/layout/ProfileSidebar'
@@ -21,7 +22,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     openGraph: {
       title: `${page.title} | Dr. Valerie Pinhas`,
       description: page.excerpt || `${page.title} — Dr. Valerie Pinhas`,
-      url: `${process.env.NEXT_PUBLIC_SITE_URL}/${slug}`,
+      url: `${SITE_URL}/${slug}`,
     },
   }
 }

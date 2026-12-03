@@ -1,4 +1,5 @@
 import React from 'react'
+import { SITE_URL } from '@/lib/site'
 import type { Metadata } from 'next'
 import { Inter, Cormorant_Garamond } from 'next/font/google'
 import './globals.css'
@@ -24,7 +25,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const settings = await getSiteSettings()
 
   return {
-    metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'),
+    metadataBase: new URL(SITE_URL),
     title: {
       default: `${settings.siteName} — ${settings.tagline || 'Long Island Sex Therapy'}`,
       template: `%s | ${settings.siteName}`,
@@ -35,7 +36,7 @@ export async function generateMetadata(): Promise<Metadata> {
     openGraph: {
       type: 'website',
       locale: 'en_US',
-      url: process.env.NEXT_PUBLIC_SITE_URL,
+      url: SITE_URL,
       siteName: settings.siteName,
       title: `${settings.siteName} — ${settings.tagline || 'Long Island Sex Therapy'}`,
       description: settings.description || '',
@@ -64,7 +65,7 @@ export async function generateMetadata(): Promise<Metadata> {
       },
     },
     alternates: {
-      canonical: process.env.NEXT_PUBLIC_SITE_URL,
+      canonical: SITE_URL,
     },
   }
 }

@@ -1,10 +1,16 @@
 import { createClient } from 'next-sanity'
+import { SITE_URL } from './site'
 
-// During first build (or local dev before the Sanity project is created)
-// the env vars may be absent — fall back to a placeholder so the client
+// Local dev without env vars falls back to a placeholder so the client
 // constructs; every fetch goes through sanityFetch, which catches errors.
+// Production builds are guarded by the env check in next.config.mjs.
 export const client = createClient({
-  projectId: process.env.NEXT_PUBLIC_SANITY_PROJECT_ID || 'placeholder',
+  projectId:
+    process.env.NEXT_PUBLIC_SANITY_PROJECT_ID ||
+    (console.error(
+      `[sanity] NEXT_PUBLIC_SANITY_PROJECT_ID missing — content queries will fail on ${SITE_URL}`,
+    ),
+    'placeholder'),
   dataset: process.env.NEXT_PUBLIC_SANITY_DATASET || 'production',
   apiVersion: '2024-10-22',
   useCdn: false,
