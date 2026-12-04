@@ -197,3 +197,28 @@ src/
 ## License
 
 This project is proprietary. All rights reserved.
+
+## Content Editing & Revalidation (Sanity)
+
+- Sanity Studio lives at `/studio` on the production site (auth via sanity.io).
+- Content changes propagate automatically via a Sanity webhook → `POST /api/revalidate`,
+  which busts the Next.js cache for the affected pages.
+- Webhook config: sanity.io/manage → project → API → Webhooks
+  (URL: `https://www.longislandsextherapy.com/api/revalidate`,
+  header `X-Revalidate-Secret` = the Vercel `REVALIDATION_SECRET` env var).
+- If content edits don't appear on the site: check the webhook delivery log in
+  Sanity Manage, then confirm `REVALIDATION_SECRET` in Vercel matches the header
+  value — and remember that **changed Vercel env vars require a redeploy** to
+  take effect.
+
+## Required Environment Variables (Vercel)
+
+| Variable | Purpose |
+| --- | --- |
+| `NEXT_PUBLIC_SANITY_PROJECT_ID` | Sanity project ID (build + runtime) |
+| `NEXT_PUBLIC_SANITY_DATASET` | `production` |
+| `NEXT_PUBLIC_SITE_URL` | `https://www.longislandsextherapy.com` |
+| `SANITY_API_WRITE_TOKEN` | Server-side writes (question submissions) |
+| `REVALIDATION_SECRET` | Shared secret with the Sanity webhook |
+
+Production builds fail loudly (in `next.config.mjs`) if the Sanity vars are missing.
